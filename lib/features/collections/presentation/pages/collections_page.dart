@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:unique/core/constants/app_route.dart';
 import 'package:unique/core/themes/app_colors.dart';
+import 'package:unique/core/themes/app_decoratons.dart';
+import 'package:unique/core/themes/app_text_styles.dart';
 
 class CollectionsPage extends StatelessWidget {
   const CollectionsPage({super.key});
@@ -25,20 +27,12 @@ class CollectionsPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    SizedBox(height: 64.0),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 21.0),
                       height: 211.0,
                       width: double.infinity,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [
-                            Color(0xFFF43F5E), // from (#f43f5e)
-                            Color(0xFFEC4899), // to (#ec4899)
-                          ],
-                        ),
-                      ),
+                      decoration: AppDecorations.homePageHeroDecoration,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -46,28 +40,12 @@ class CollectionsPage extends StatelessWidget {
                           Text(
                             textAlign: TextAlign.center,
                             'Discover our curated collection of high-quality posters perfect for any space — from abstract art to nature photography. Find the perfect piece for your home or office.',
-                            style: TextStyle(
-                              fontSize: 14.0,
-                              color: Colors.white,
-                            ),
+                            style: AppTextStyles.regular14,
                           ),
                           SizedBox(height: 14.0),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.white,
-                              elevation: 0.0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8.5),
-                              ),
-                            ),
-                            onPressed: () {},
-                            child: Text(
-                              'Create Custom Poster',
-                              style: TextStyle(
-                                color: AppColors.primaryColor,
-                                fontSize: 12.0,
-                              ),
-                            ),
+                          HeroButton(
+                            onPressed: () =>
+                                Get.toNamed(AppRoute.createCustomPoster),
                           ),
                         ],
                       ),
@@ -75,7 +53,9 @@ class CollectionsPage extends StatelessWidget {
                     SizedBox(height: 21.0),
                     Text(
                       'Explore by Style',
-                      style: TextStyle(fontSize: 14.0, color: Colors.black),
+                      style: AppTextStyles.regular14.copyWith(
+                        color: Colors.black,
+                      ),
                     ),
                     SizedBox(height: 14.0),
                     SizedBox(
@@ -84,24 +64,7 @@ class CollectionsPage extends StatelessWidget {
                         scrollDirection: Axis.horizontal,
                         itemCount: 10,
                         itemBuilder: (context, index) {
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 10.5),
-                            child: Chip(
-                              side: BorderSide.none,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20.0),
-                              ),
-                              backgroundColor: AppColors.primaryColor,
-                              label: Text(
-                                'Abstract',
-                                style: TextStyle(
-                                  fontSize: 12.25,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          );
+                          return FilterListItem(isSelected: false);
                         },
                       ),
                     ),
@@ -117,7 +80,10 @@ class CollectionsPage extends StatelessWidget {
                 ),
                 itemCount: 3,
                 itemBuilder: (context, index) {
-                  return Poster();
+                  return GestureDetector(
+                    onTap: () => Get.toNamed(AppRoute.posterDetails),
+                    child: Poster(),
+                  );
                 },
               ),
             ],
@@ -128,10 +94,71 @@ class CollectionsPage extends StatelessWidget {
   }
 }
 
-class Poster extends StatelessWidget {
-  const Poster({
+class FilterListItem extends StatelessWidget {
+  const FilterListItem({
     super.key,
+    required this.isSelected,
   });
+
+  final bool isSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 10.5),
+      child: Chip(
+        side: BorderSide.none,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.0),
+        ),
+        backgroundColor: isSelected
+            ? AppColors.primaryColor
+            : Color(0xFFececf0),
+        label: Text(
+          'Abstract',
+          style: TextStyle(
+            fontSize: 12.25,
+            fontWeight: FontWeight.w500,
+            color: isSelected ? Colors.white : Color(0xFF717182),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class HeroButton extends StatelessWidget {
+  const HeroButton({
+    super.key,
+    required this.onPressed,
+  });
+
+  final void Function() onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.white,
+        elevation: 0.0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8.5),
+        ),
+      ),
+      onPressed: onPressed,
+      child: Text(
+        'Create Custom Poster',
+        style: TextStyle(
+          color: AppColors.primaryColor,
+          fontSize: 12.0,
+        ),
+      ),
+    );
+  }
+}
+
+class Poster extends StatelessWidget {
+  const Poster({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -187,17 +214,13 @@ class Poster extends StatelessWidget {
                       ),
                     ),
                     Chip(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.0,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 8.0),
                       labelPadding: EdgeInsets.zero,
                       side: BorderSide.none,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30.0),
                       ),
-                      backgroundColor: Color(
-                        0xFFF3F4F6,
-                      ),
+                      backgroundColor: Color(0xFFF3F4F6),
                       label: Text(
                         'Small',
                         style: TextStyle(
@@ -210,10 +233,7 @@ class Poster extends StatelessWidget {
                 ),
                 Text(
                   '30cm × 40cm',
-                  style: TextStyle(
-                    color: Color(0xFF9CA3AF),
-                    fontSize: 12.0,
-                  ),
+                  style: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12.0),
                 ),
                 SizedBox(height: 12.0),
                 ElevatedButton(

@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:unique/core/themes/app_colors.dart';
 import 'package:unique/features/create_custom_poster/presentation/pages/image_frame_page.dart';
 import 'package:unique/features/create_custom_poster/presentation/pages/image_size_page.dart';
+import 'package:unique/features/create_custom_poster/presentation/pages/review_page.dart';
 import 'package:unique/features/create_custom_poster/presentation/pages/upload_image_page.dart';
-
 import '../controllers/create_poster_controller.dart';
 import '../widgets/step_title.dart';
 import '../widgets/step_widget.dart';
@@ -18,11 +18,16 @@ class CreateCustomPosterPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text(
-          'Create a custom poster',
-          style: TextStyle(fontSize: 14.0, color: Colors.black),
+        title: GetBuilder<CreatePosterController>(
+          builder: (controller) => Text(
+            controller.toggleAppBarTitle(),
+            style: TextStyle(fontSize: 14.0, color: Colors.black),
+          ),
         ),
-        leading: Icon(Icons.arrow_back_ios, size: 21.0),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, size: 21.0),
+          onPressed: () => controller.toggleNavigation(),
+        ),
         centerTitle: false,
       ),
       body: Column(
@@ -36,31 +41,9 @@ class CreateCustomPosterPage extends StatelessWidget {
                   if (index != 3) {
                     return StepWidget(index: index);
                   } else {
-                    return CircleAvatar(
-                      backgroundColor: controller.currentIndex > index
-                          ? Colors.green
-                          : controller.currentIndex == index
-                          ? AppColors.primaryColor
-                          : Color(0xFFececf0),
-                      radius: 14.0,
-                      child: controller.currentIndex > index
-                          ? Icon(
-                              Icons.check,
-                              color: Colors.white,
-                              size: 14.0,
-                            )
-                          : Text(
-                              '${index + 1}',
-                              style: TextStyle(
-                                fontSize: 12.25,
-                                color: controller.currentIndex > index
-                                    ? Colors.white
-                                    : controller.currentIndex == index
-                                    ? Colors.white
-                                    : Color(0xFF717182),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                    return StepItem(
+                      controller: controller,
+                      index: index,
                     );
                   }
                 },
@@ -90,10 +73,54 @@ class CreateCustomPosterPage extends StatelessWidget {
                 UploadImagePage(),
                 ImageSizePage(),
                 ImageFramePage(),
+                ReviewPage(),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class StepItem extends StatelessWidget {
+  const StepItem({
+    super.key,
+    required this.controller,
+    required this.index,
+  });
+
+  final CreatePosterController controller;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<CreatePosterController>(
+      builder: (controller) => CircleAvatar(
+        backgroundColor: controller.currentIndex > index
+            ? Colors.green
+            : controller.currentIndex == index
+            ? AppColors.primaryColor
+            : Color(0xFFececf0),
+        radius: 14.0,
+        child: controller.currentIndex > index
+            ? Icon(
+                Icons.check,
+                color: Colors.white,
+                size: 14.0,
+              )
+            : Text(
+                '${index + 1}',
+                style: TextStyle(
+                  fontSize: 12.25,
+                  color: controller.currentIndex > index
+                      ? Colors.white
+                      : controller.currentIndex == index
+                      ? Colors.white
+                      : Color(0xFF717182),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
       ),
     );
   }
