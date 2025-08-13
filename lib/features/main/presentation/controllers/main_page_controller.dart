@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:unique/features/cart/presentation/pages/cart_page.dart';
 import 'package:unique/features/collections/presentation/pages/collections_page.dart';
 
 class MainPageController extends GetxController {
@@ -21,11 +22,7 @@ class MainPageController extends GetxController {
           ),
         );
       case 2:
-        return Container(
-          child: Center(
-            child: Text('Cart Page'),
-          ),
-        );
+        return CartPage();
       default:
         return Container();
     }

@@ -148,7 +148,7 @@ class UploadImagePage extends StatelessWidget {
                     size: 14.0,
                   ),
                   label: Text(
-                    'Choose from Gallery',
+                    'Take a photo',
                     style: TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.w500,
